@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/
+models/
+*.db
+*.gguf
+
+# Local archives and Windows metadata
+*.zip
+*:Zone.Identifier
+
+# Local migration scripts
+/conversation_scope_fix.py
+/grounding_upgrade.py
+/CONVERSATION_V2.md
+/UPGRADE_README.md
+
+# Credentials and temporary files
+.env.*
+!.env.example
+*.pyc
+*.log
+*.db-wal
+*.db-shm

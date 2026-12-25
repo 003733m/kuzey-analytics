@@ -1,0 +1,2418 @@
+{
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "variants": [
+    "baseline",
+    "prompt"
+  ],
+  "splits": [
+    "fresh"
+  ],
+  "suite_hash": "909b902b05a5e819",
+  "repeat": 1,
+  "gemini_thinking": null,
+  "db_sha256": "8719386fc55ad885f9a7c609371d5104388e2cbdbcc3247a448c71ef42ddca1a",
+  "source_hashes": {
+    "intent.py": "23f11e742850d7e5",
+    "grounding.py": "f19d91a0ea24b7b3",
+    "conversation.py": "3162140a9fe87922",
+    "engine.py": "ea7d9d2d2335bd8f",
+    "local.py": "73b898424bd68ba6"
+  },
+  "completed": true,
+  "results": [
+    {
+      "id": "F01",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "2025 Şubat ayında Bursa'da yaşayan müşterilerden kaç sipariş geldi?",
+      "expected": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 2,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Bursa",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 2,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "customer"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "raw_last_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "customer"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"order_count\",\n  \"group_by\": [\"customer\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 1,\n  \"refund_basis\": \"order_cohort\",\n  \"message\": \"Bursa'da yaşayan müşterilerden 2025 Şubat ayında kaç sipariş geldi?\"\n}",
+          "latency_seconds": 13.949580553002306,
+          "input_tokens": 616,
+          "output_tokens": 82,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "order_count",
+            "group_by": [
+              "customer"
+            ],
+            "sort": "metric_desc",
+            "limit": 1,
+            "refund_basis": "order_cohort",
+            "message": "Bursa'da yaşayan müşterilerden 2025 Şubat ayında kaç sipariş geldi?"
+          }
+        }
+      ],
+      "latency_seconds": 13.96
+    },
+    {
+      "id": "F01",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "2025 Şubat ayında Bursa'da yaşayan müşterilerden kaç sipariş geldi?",
+      "expected": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 2,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Bursa",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 2,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "customer"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "raw_last_diff": {
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "customer"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"order_count\",\n  \"group_by\": [\"customer\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 1,\n  \"refund_basis\": \"order_cohort\",\n  \"message\": \"Bursa'da yaşayan müşterilerden 2025 Şubat ayında kaç sipariş geldi?\"\n}",
+          "latency_seconds": 2.3240827139961766,
+          "input_tokens": 807,
+          "output_tokens": 81,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "order_count",
+            "group_by": [
+              "customer"
+            ],
+            "sort": "metric_desc",
+            "limit": 1,
+            "refund_basis": "order_cohort",
+            "message": "Bursa'da yaşayan müşterilerden 2025 Şubat ayında kaç sipariş geldi?"
+          }
+        }
+      ],
+      "latency_seconds": 2.3288
+    },
+    {
+      "id": "F02",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "Kitap kategorisinin 2025 yılındaki brüt cirosu ne kadar?",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "category"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "raw_last_diff": {
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "category"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"gross_revenue\",\n  \"group_by\": [\"category\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 1,\n  \"message\": \"Kitap kategorisinin 2025 yılındaki brüt cirosu hesaplanıyor.\"\n}",
+          "latency_seconds": 1.9363768010007334,
+          "input_tokens": 803,
+          "output_tokens": 73,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "gross_revenue",
+            "group_by": [
+              "category"
+            ],
+            "sort": "metric_desc",
+            "limit": 1,
+            "message": "Kitap kategorisinin 2025 yılındaki brüt cirosu hesaplanıyor."
+          }
+        }
+      ],
+      "latency_seconds": 1.9393
+    },
+    {
+      "id": "F02",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "Kitap kategorisinin 2025 yılındaki brüt cirosu ne kadar?",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "category"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "raw_last_diff": {
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "category"
+          ]
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": "order_cohort"
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"gross_revenue\",\n  \"group_by\": [\"category\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 1,\n  \"refund_basis\": \"order_cohort\",\n  \"message\": \"2025 yılında 'Kitap' kategorisinin brüt cirosu hesaplanıyor.\"\n}",
+          "latency_seconds": 2.2967175860030693,
+          "input_tokens": 612,
+          "output_tokens": 85,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "gross_revenue",
+            "group_by": [
+              "category"
+            ],
+            "sort": "metric_desc",
+            "limit": 1,
+            "refund_basis": "order_cohort",
+            "message": "2025 yılında 'Kitap' kategorisinin brüt cirosu hesaplanıyor."
+          }
+        }
+      ],
+      "latency_seconds": 2.2994
+    },
+    {
+      "id": "F03",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "2025 Nisan ayında kaç ayrı iade kaydı oluşturuldu?",
+      "expected": {
+        "action": "query",
+        "metric": "return_count",
+        "year": 2025,
+        "month": 4,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "return_count",
+        "year": 2025,
+        "month": 4,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "raw_last_diff": {
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"return_count\",\n  \"group_by\": [],\n  \"sort\": \"none\",\n  \"limit\": 1,\n  \"refund_basis\": \"return_date\",\n  \"message\": \"2025 Nisan ayında kaç ayrı iade kaydı oluşturuldu?\"\n}",
+          "latency_seconds": 1.9621615080031916,
+          "input_tokens": 610,
+          "output_tokens": 70,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "return_count",
+            "group_by": [],
+            "sort": "none",
+            "limit": 1,
+            "refund_basis": "return_date",
+            "message": "2025 Nisan ayında kaç ayrı iade kaydı oluşturuldu?"
+          }
+        }
+      ],
+      "latency_seconds": 1.9654
+    },
+    {
+      "id": "F03",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "2025 Nisan ayında kaç ayrı iade kaydı oluşturuldu?",
+      "expected": {
+        "action": "query",
+        "metric": "return_count",
+        "year": 2025,
+        "month": 4,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "return_count",
+        "year": 2025,
+        "month": 4,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "limit": {
+          "expected": null,
+          "actual": 100
+        }
+      },
+      "raw_last_diff": {
+        "limit": {
+          "expected": null,
+          "actual": 100
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"return_count\",\n  \"group_by\": [],\n  \"sort\": \"none\",\n  \"limit\": 100,\n  \"refund_basis\": \"return_date\",\n  \"message\": \"2025 Nisan ayında oluşturulan ayrı iade kaydı sayısını vermektedir.\"\n}",
+          "latency_seconds": 2.2133575629995903,
+          "input_tokens": 801,
+          "output_tokens": 78,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "return_count",
+            "group_by": [],
+            "sort": "none",
+            "limit": 100,
+            "refund_basis": "return_date",
+            "message": "2025 Nisan ayında oluşturulan ayrı iade kaydı sayısını vermektedir."
+          }
+        }
+      ],
+      "latency_seconds": 2.2159
+    },
+    {
+      "id": "F04",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "Şu an müşterilerin satın alabileceği kaç farklı ürün var?",
+      "expected": {
+        "action": "query",
+        "metric": "product_count",
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": true,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "product_count",
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": true,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "product_active": {
+          "expected": true,
+          "actual": null
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "raw_last_diff": {
+        "product_active": {
+          "expected": true,
+          "actual": null
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"product_count\",\n  \"group_by\": [],\n  \"sort\": \"none\",\n  \"limit\": 1,\n  \"refund_basis\": \"return_date\",\n  \"message\": \"Şu an müşterilerin satın alabileceği kaç farklı ürün var?\"\n}",
+          "latency_seconds": 1.9660173709999071,
+          "input_tokens": 785,
+          "output_tokens": 68,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "product_count",
+            "group_by": [],
+            "sort": "none",
+            "limit": 1,
+            "refund_basis": "return_date",
+            "message": "Şu an müşterilerin satın alabileceği kaç farklı ürün var?"
+          }
+        }
+      ],
+      "latency_seconds": 1.9686
+    },
+    {
+      "id": "F04",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "Şu an müşterilerin satın alabileceği kaç farklı ürün var?",
+      "expected": {
+        "action": "query",
+        "metric": "product_count",
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": true,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "query",
+        "metric": "product_count",
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": true,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "product_active": {
+          "expected": true,
+          "actual": null
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "raw_last_diff": {
+        "product_active": {
+          "expected": true,
+          "actual": null
+        },
+        "limit": {
+          "expected": null,
+          "actual": 1
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"query\",\n  \"metric\": \"product_count\",\n  \"group_by\": [],\n  \"sort\": \"none\",\n  \"limit\": 1,\n  \"refund_basis\": \"return_date\",\n  \"message\": \"Şu an müşterilerin satın alabileceği kaç farklı ürün var?\"\n}",
+          "latency_seconds": 1.931175252997491,
+          "input_tokens": 594,
+          "output_tokens": 68,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "query",
+            "metric": "product_count",
+            "group_by": [],
+            "sort": "none",
+            "limit": 1,
+            "refund_basis": "return_date",
+            "message": "Şu an müşterilerin satın alabileceği kaç farklı ürün var?"
+          }
+        }
+      ],
+      "latency_seconds": 1.934
+    },
+    {
+      "id": "F05",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "follow_up",
+      "question": "Peki aynı metrik sadece Bursa'daki müşteriler için?",
+      "expected": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": 5,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Bursa",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": 5,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "clarify",
+        "patch": null,
+        "clear_period": false,
+        "message": "Müşteri şehri filtresi eklenmiştir."
+      },
+      "actual": {
+        "action": "clarify"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "clarify"
+        },
+        "metric": {
+          "expected": "net_revenue",
+          "actual": null
+        },
+        "year": {
+          "expected": 2025,
+          "actual": null
+        },
+        "month": {
+          "expected": 5,
+          "actual": null
+        },
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "include_descendants": {
+          "expected": false,
+          "actual": null
+        },
+        "city": {
+          "expected": "Bursa",
+          "actual": null
+        },
+        "include_deleted_customers": {
+          "expected": false,
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": null
+        },
+        "sort": {
+          "expected": "none",
+          "actual": null
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        }
+      },
+      "raw_last_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        }
+      },
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "da28414e81f4507e",
+          "raw": "{\"relation\": \"clarify\", \"metric\": \"net_revenue\", \"city\": \"Bursa\", \"include_deleted_customers\": false, \"refund_basis\": \"return_date\", \"message\": \"Müşteri şehri filtresi eklenmiştir.\"}",
+          "latency_seconds": 1.8973123350006063,
+          "input_tokens": 472,
+          "output_tokens": 60,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "clarify",
+            "metric": "net_revenue",
+            "city": "Bursa",
+            "include_deleted_customers": false,
+            "refund_basis": "return_date",
+            "message": "Müşteri şehri filtresi eklenmiştir."
+          }
+        }
+      ],
+      "latency_seconds": 1.9025
+    },
+    {
+      "id": "F05",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "follow_up",
+      "question": "Peki aynı metrik sadece Bursa'daki müşteriler için?",
+      "expected": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": 5,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Bursa",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": 5,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "follow_up",
+        "patch": {
+          "metric": null,
+          "year": null,
+          "month": null,
+          "date_from": null,
+          "date_to": null,
+          "category": null,
+          "include_descendants": null,
+          "product": null,
+          "customer": null,
+          "city": "Bursa",
+          "coupon_code": null,
+          "return_reason": null,
+          "status": null,
+          "product_active": null,
+          "include_deleted_customers": null,
+          "group_by": null,
+          "sort": null,
+          "limit": null,
+          "refund_basis": null
+        },
+        "clear_period": false,
+        "message": null
+      },
+      "actual": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": 5,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Bursa",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "302472225a4298f9",
+          "raw": "{\"relation\": \"continue\", \"city\": \"Bursa\"}",
+          "latency_seconds": 0.47891631800303003,
+          "input_tokens": 621,
+          "output_tokens": 15,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "continue",
+            "city": "Bursa"
+          }
+        }
+      ],
+      "latency_seconds": 0.4832
+    },
+    {
+      "id": "F06",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "follow_up",
+      "question": "Bütün şehirler için?",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Ankara",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "follow_up",
+        "patch": {
+          "metric": null,
+          "year": null,
+          "month": null,
+          "date_from": null,
+          "date_to": null,
+          "category": null,
+          "include_descendants": null,
+          "product": null,
+          "customer": null,
+          "city": null,
+          "coupon_code": null,
+          "return_reason": null,
+          "status": null,
+          "product_active": null,
+          "include_deleted_customers": null,
+          "group_by": null,
+          "sort": null,
+          "limit": null,
+          "refund_basis": null
+        },
+        "clear_period": false,
+        "message": null
+      },
+      "actual": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "302472225a4298f9",
+          "raw": "{\"relation\": \"continue\", \"city\": null}",
+          "latency_seconds": 0.3345370829993044,
+          "input_tokens": 607,
+          "output_tokens": 12,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "continue",
+            "city": null
+          }
+        }
+      ],
+      "latency_seconds": 0.3375
+    },
+    {
+      "id": "F06",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "follow_up",
+      "question": "Bütün şehirler için?",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Ankara",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "clarify",
+        "patch": null,
+        "clear_period": false,
+        "message": "Şehir filtresi 'Ankara' olarak ayarlanmıştır. 'Bütün şehirler için' isteğinizle tutarsızlık var. Dilerseniz şehir filtresini kaldırabiliriz."
+      },
+      "actual": {
+        "action": "clarify"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "clarify"
+        },
+        "metric": {
+          "expected": "gross_revenue",
+          "actual": null
+        },
+        "year": {
+          "expected": 2025,
+          "actual": null
+        },
+        "include_descendants": {
+          "expected": false,
+          "actual": null
+        },
+        "include_deleted_customers": {
+          "expected": false,
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": null
+        },
+        "sort": {
+          "expected": "none",
+          "actual": null
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        },
+        "city": {
+          "expected": null,
+          "actual": "Ankara"
+        }
+      },
+      "raw_last_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        },
+        "city": {
+          "expected": null,
+          "actual": "Ankara"
+        }
+      },
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "da28414e81f4507e",
+          "raw": "{\"relation\": \"clarify\", \"city\": \"Ankara\", \"include_deleted_customers\": false, \"refund_basis\": \"return_date\", \"message\": \"Şehir filtresi 'Ankara' olarak ayarlanmıştır. 'Bütün şehirler için' isteğinizle tutarsızlık var. Dilerseniz şehir filtresini kaldırabiliriz.\"}",
+          "latency_seconds": 1.9817095430043992,
+          "input_tokens": 458,
+          "output_tokens": 86,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "clarify",
+            "city": "Ankara",
+            "include_deleted_customers": false,
+            "refund_basis": "return_date",
+            "message": "Şehir filtresi 'Ankara' olarak ayarlanmıştır. 'Bütün şehirler için' isteğinizle tutarsızlık var. Dilerseniz şehir filtresini kaldırabiliriz."
+          }
+        }
+      ],
+      "latency_seconds": 1.9841
+    },
+    {
+      "id": "F07",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "follow_up",
+      "question": "Bu kez Ankara'daki müşterilere ait olanlar?",
+      "expected": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 7,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Ankara",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": "delivered",
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 7,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": "delivered",
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "clarify",
+        "patch": null,
+        "clear_period": false,
+        "message": "Ankara'daki müşterilere ait olan siparişleri saymak istiyor musunuz?"
+      },
+      "actual": {
+        "action": "clarify"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "clarify"
+        },
+        "metric": {
+          "expected": "order_count",
+          "actual": null
+        },
+        "year": {
+          "expected": 2025,
+          "actual": null
+        },
+        "month": {
+          "expected": 7,
+          "actual": null
+        },
+        "include_descendants": {
+          "expected": false,
+          "actual": null
+        },
+        "city": {
+          "expected": "Ankara",
+          "actual": null
+        },
+        "status": {
+          "expected": "delivered",
+          "actual": null
+        },
+        "include_deleted_customers": {
+          "expected": false,
+          "actual": null
+        },
+        "group_by": {
+          "expected": [],
+          "actual": null
+        },
+        "sort": {
+          "expected": "none",
+          "actual": null
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "city"
+          ]
+        }
+      },
+      "raw_last_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        },
+        "group_by": {
+          "expected": [],
+          "actual": [
+            "city"
+          ]
+        }
+      },
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "da28414e81f4507e",
+          "raw": "{\"relation\": \"clarify\", \"city\": \"Ankara\", \"include_deleted_customers\": false, \"group_by\": [\"city\"], \"sort\": \"none\", \"refund_basis\": \"return_date\", \"message\": \"Ankara'daki müşterilere ait olan siparişleri saymak istiyor musunuz?\"}",
+          "latency_seconds": 1.4604410779938917,
+          "input_tokens": 468,
+          "output_tokens": 73,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "clarify",
+            "city": "Ankara",
+            "include_deleted_customers": false,
+            "group_by": [
+              "city"
+            ],
+            "sort": "none",
+            "refund_basis": "return_date",
+            "message": "Ankara'daki müşterilere ait olan siparişleri saymak istiyor musunuz?"
+          }
+        }
+      ],
+      "latency_seconds": 1.4632
+    },
+    {
+      "id": "F07",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "follow_up",
+      "question": "Bu kez Ankara'daki müşterilere ait olanlar?",
+      "expected": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 7,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Ankara",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": "delivered",
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 7,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": "delivered",
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "follow_up",
+        "patch": {
+          "metric": null,
+          "year": null,
+          "month": null,
+          "date_from": null,
+          "date_to": null,
+          "category": null,
+          "include_descendants": null,
+          "product": null,
+          "customer": null,
+          "city": "Ankara",
+          "coupon_code": null,
+          "return_reason": null,
+          "status": null,
+          "product_active": null,
+          "include_deleted_customers": null,
+          "group_by": null,
+          "sort": null,
+          "limit": null,
+          "refund_basis": null
+        },
+        "clear_period": false,
+        "message": null
+      },
+      "actual": {
+        "action": "query",
+        "metric": "order_count",
+        "year": 2025,
+        "month": 7,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Ankara",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": "delivered",
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "302472225a4298f9",
+          "raw": "{\"relation\": \"continue\", \"city\": \"Ankara\"}",
+          "latency_seconds": 0.39090507599757984,
+          "input_tokens": 617,
+          "output_tokens": 15,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "continue",
+            "city": "Ankara"
+          }
+        }
+      ],
+      "latency_seconds": 0.3942
+    },
+    {
+      "id": "F08",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "follow_up",
+      "question": "Sadece Antalya'daki müşterilerle sınırlayalım.",
+      "expected": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Antalya",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "month"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "month"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "follow_up",
+        "patch": {
+          "metric": null,
+          "year": null,
+          "month": null,
+          "date_from": null,
+          "date_to": null,
+          "category": null,
+          "include_descendants": null,
+          "product": null,
+          "customer": null,
+          "city": "Antalya",
+          "coupon_code": null,
+          "return_reason": null,
+          "status": null,
+          "product_active": null,
+          "include_deleted_customers": null,
+          "group_by": null,
+          "sort": null,
+          "limit": null,
+          "refund_basis": null
+        },
+        "clear_period": false,
+        "message": null
+      },
+      "actual": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Antalya",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "month"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "302472225a4298f9",
+          "raw": "{\"relation\": \"continue\", \"city\": \"Antalya\"}",
+          "latency_seconds": 0.33434513000247534,
+          "input_tokens": 616,
+          "output_tokens": 15,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "continue",
+            "city": "Antalya"
+          }
+        }
+      ],
+      "latency_seconds": 0.3376
+    },
+    {
+      "id": "F08",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "follow_up",
+      "question": "Sadece Antalya'daki müşterilerle sınırlayalım.",
+      "expected": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": "Antalya",
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "month"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": {
+        "action": "query",
+        "metric": "net_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": "Kitap",
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "month"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "decision": {
+        "mode": "clarify",
+        "patch": null,
+        "clear_period": false,
+        "message": "Müşterileri Antalya'da olanlarla sınırlayabiliriz."
+      },
+      "actual": {
+        "action": "clarify"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "clarify"
+        },
+        "metric": {
+          "expected": "net_revenue",
+          "actual": null
+        },
+        "year": {
+          "expected": 2025,
+          "actual": null
+        },
+        "category": {
+          "expected": "Kitap",
+          "actual": null
+        },
+        "include_descendants": {
+          "expected": false,
+          "actual": null
+        },
+        "city": {
+          "expected": "Antalya",
+          "actual": null
+        },
+        "include_deleted_customers": {
+          "expected": false,
+          "actual": null
+        },
+        "group_by": {
+          "expected": [
+            "month"
+          ],
+          "actual": null
+        },
+        "sort": {
+          "expected": "none",
+          "actual": null
+        },
+        "refund_basis": {
+          "expected": "return_date",
+          "actual": null
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        }
+      },
+      "raw_last_diff": {
+        "relation": {
+          "expected": "continue",
+          "actual": "clarify"
+        }
+      },
+      "calls": [
+        {
+          "route": "relation",
+          "schema_hash": "3f3a3f15f7595900",
+          "prompt_hash": "da28414e81f4507e",
+          "raw": "{\"relation\": \"clarify\", \"city\": \"Antalya\", \"include_deleted_customers\": false, \"group_by\": [\"month\"], \"sort\": \"none\", \"refund_basis\": \"return_date\", \"message\": \"Müşterileri Antalya'da olanlarla sınırlayabiliriz.\"}",
+          "latency_seconds": 1.4710425779994694,
+          "input_tokens": 467,
+          "output_tokens": 71,
+          "stop_reason": "stop",
+          "decoded": {
+            "relation": "clarify",
+            "city": "Antalya",
+            "include_deleted_customers": false,
+            "group_by": [
+              "month"
+            ],
+            "sort": "none",
+            "refund_basis": "return_date",
+            "message": "Müşterileri Antalya'da olanlarla sınırlayabiliriz."
+          }
+        }
+      ],
+      "latency_seconds": 1.4737
+    },
+    {
+      "id": "F09",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "2025 yılında şehir bazında brüt ciro dağılımını göster.",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "city"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "error": "RuntimeError: Intent extraction failed. Stop reason: stop",
+      "actual": null,
+      "post_pass": false,
+      "post_diff": {
+        "error": "RuntimeError: Intent extraction failed. Stop reason: stop"
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "unsupported"
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 10
+        }
+      },
+      "raw_last_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "unsupported"
+        },
+        "sort": {
+          "expected": "none",
+          "actual": "metric_desc"
+        },
+        "limit": {
+          "expected": null,
+          "actual": 10
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"unsupported\",\n  \"metric\": \"gross_revenue\",\n  \"group_by\": [\"city\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 10,\n  \"message\": \"2025 yılında şehir bazında brüt ciro dağılımı için gerekli veri mevcut değildir.\"\n}",
+          "latency_seconds": 1.5961545309983194,
+          "input_tokens": 607,
+          "output_tokens": 75,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "unsupported",
+            "metric": "gross_revenue",
+            "group_by": [
+              "city"
+            ],
+            "sort": "metric_desc",
+            "limit": 10,
+            "message": "2025 yılında şehir bazında brüt ciro dağılımı için gerekli veri mevcut değildir."
+          }
+        },
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"unsupported\",\n  \"metric\": \"gross_revenue\",\n  \"group_by\": [\"city\"],\n  \"sort\": \"metric_desc\",\n  \"limit\": 10,\n  \"message\": \"2025 yılında şehir bazında brüt ciro dağılımı için gerekli veri mevcut değildir.\"\n}",
+          "latency_seconds": 1.4452754229932907,
+          "input_tokens": 619,
+          "output_tokens": 75,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "unsupported",
+            "metric": "gross_revenue",
+            "group_by": [
+              "city"
+            ],
+            "sort": "metric_desc",
+            "limit": 10,
+            "message": "2025 yılında şehir bazında brüt ciro dağılımı için gerekli veri mevcut değildir."
+          }
+        }
+      ],
+      "latency_seconds": 3.0443
+    },
+    {
+      "id": "F09",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "2025 yılında şehir bazında brüt ciro dağılımını göster.",
+      "expected": {
+        "action": "query",
+        "metric": "gross_revenue",
+        "year": 2025,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [
+          "city"
+        ],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "unsupported",
+        "metric": null,
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": false,
+      "post_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "unsupported"
+        },
+        "metric": {
+          "expected": "gross_revenue",
+          "actual": null
+        },
+        "year": {
+          "expected": 2025,
+          "actual": null
+        },
+        "group_by": {
+          "expected": [
+            "city"
+          ],
+          "actual": []
+        }
+      },
+      "infra_error": false,
+      "raw_first_pass": false,
+      "raw_last_pass": false,
+      "raw_first_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "unsupported"
+        },
+        "metric": {
+          "expected": "gross_revenue",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [
+            "city"
+          ],
+          "actual": []
+        }
+      },
+      "raw_last_diff": {
+        "action": {
+          "expected": "query",
+          "actual": "unsupported"
+        },
+        "metric": {
+          "expected": "gross_revenue",
+          "actual": null
+        },
+        "group_by": {
+          "expected": [
+            "city"
+          ],
+          "actual": []
+        }
+      },
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"unsupported\",\n  \"message\": \"2025 yılındaki veriler henüz mevcut değildir. Mevcut veriler geçmiş yıllara aittir.\"\n}",
+          "latency_seconds": 0.9047308920053183,
+          "input_tokens": 798,
+          "output_tokens": 42,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "unsupported",
+            "message": "2025 yılındaki veriler henüz mevcut değildir. Mevcut veriler geçmiş yıllara aittir."
+          }
+        }
+      ],
+      "latency_seconds": 0.9073
+    },
+    {
+      "id": "F10",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "prompt",
+      "kind": "standalone",
+      "question": "En başarılı ürünümüz hangisi?",
+      "expected": {
+        "action": "clarify",
+        "metric": null,
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "clarify",
+        "metric": null,
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "121cf0c6a418e0c4",
+          "raw": "{\n  \"action\": \"clarify\",\n  \"message\": \"Lütfen 'en başarılı' kriterini belirtin. Bu, satış adedi, ciro, veya diğer bir metrik olabilir.\"\n}",
+          "latency_seconds": 0.8642852020057035,
+          "input_tokens": 778,
+          "output_tokens": 48,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "clarify",
+            "message": "Lütfen 'en başarılı' kriterini belirtin. Bu, satış adedi, ciro, veya diğer bir metrik olabilir."
+          }
+        }
+      ],
+      "latency_seconds": 0.8667
+    },
+    {
+      "id": "F10",
+      "split": "fresh",
+      "trial": 1,
+      "variant": "baseline",
+      "kind": "standalone",
+      "question": "En başarılı ürünümüz hangisi?",
+      "expected": {
+        "action": "clarify",
+        "metric": null,
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "prior": null,
+      "actual": {
+        "action": "clarify",
+        "metric": null,
+        "year": null,
+        "month": null,
+        "date_from": null,
+        "date_to": null,
+        "category": null,
+        "include_descendants": false,
+        "product": null,
+        "customer": null,
+        "city": null,
+        "coupon_code": null,
+        "return_reason": null,
+        "status": null,
+        "product_active": null,
+        "include_deleted_customers": false,
+        "group_by": [],
+        "sort": "none",
+        "limit": null,
+        "refund_basis": "return_date"
+      },
+      "post_pass": true,
+      "post_diff": {},
+      "infra_error": false,
+      "raw_first_pass": true,
+      "raw_last_pass": true,
+      "raw_first_diff": {},
+      "raw_last_diff": {},
+      "calls": [
+        {
+          "route": "action",
+          "schema_hash": "1320a99303100b85",
+          "prompt_hash": "5a66332f6d33836f",
+          "raw": "{\n  \"action\": \"clarify\",\n  \"message\": \"Lütfen 'en başarılı' kriterini belirtin. Bu, satılan ürün adedi, gelir, kar veya başka bir metrik anlamına mı gelmeli?\"\n}",
+          "latency_seconds": 0.9748702780052554,
+          "input_tokens": 587,
+          "output_tokens": 55,
+          "stop_reason": "stop",
+          "decoded": {
+            "action": "clarify",
+            "message": "Lütfen 'en başarılı' kriterini belirtin. Bu, satılan ürün adedi, gelir, kar veya başka bir metrik anlamına mı gelmeli?"
+          }
+        }
+      ],
+      "latency_seconds": 0.9773
+    }
+  ]
+}

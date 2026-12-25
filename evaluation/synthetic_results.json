@@ -1,0 +1,168 @@
+{
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "S01",
+      "question": "2027 yılında brüt ciromuz nedir?",
+      "sql": "SELECT ROUND(COALESCE(SUM(oi.quantity * oi.unit_price - oi.discount_amount), 0), 2) AS ciro FROM \norder_items oi\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2026-12-31 21:00:00' AND datetime(o.order_ts) < '2027-12-31 21:00:00' AND o.status != 'cancelled'",
+      "rows": [
+        [
+          420.0
+        ]
+      ],
+      "answer": "2027 için brüt ciro: 420,00 TL.",
+      "expected_rows": [
+        [
+          420
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "question": "2027 yılında net ciromuz nedir?",
+      "sql": "SELECT ROUND(COALESCE(SUM(amount), 0), 2) AS net_ciro FROM (SELECT oi.quantity * oi.unit_price - oi.discount_amount AS amount FROM \norder_items oi\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2026-12-31 21:00:00' AND datetime(o.order_ts) < '2027-12-31 21:00:00' AND o.status != 'cancelled' UNION ALL SELECT -r.refund_amount AS amount FROM returns r JOIN \norder_items oi ON r.order_item_id = oi.order_item_id\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE date(r.return_date) >= '2027-01-01' AND date(r.return_date) < '2028-01-01' AND o.status != 'cancelled') AS revenue_flows",
+      "rows": [
+        [
+          270.0
+        ]
+      ],
+      "answer": "2027 için net ciro: 270,00 TL. İadeler, ilgili dönemdeki iade tarihine göre düşüldü.",
+      "expected_rows": [
+        [
+          270
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "question": "2027 yılında kaç sipariş verildi?",
+      "sql": "SELECT COUNT(DISTINCT o.order_id) AS siparis FROM \norders o\nLEFT JOIN order_items oi ON o.order_id = oi.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2026-12-31 21:00:00' AND datetime(o.order_ts) < '2027-12-31 21:00:00'",
+      "rows": [
+        [
+          4
+        ]
+      ],
+      "answer": "2027 için sipariş sayısı: 4.",
+      "expected_rows": [
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "question": "2027 Nisan ayında kaç sipariş iptal edildi?",
+      "sql": "SELECT COUNT(DISTINCT o.order_id) AS siparis FROM \norders o\nLEFT JOIN order_items oi ON o.order_id = oi.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2027-03-31 21:00:00' AND datetime(o.order_ts) < '2027-04-30 21:00:00' AND o.status = 'cancelled'",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "answer": "Nisan 2027 için iptal edilen sipariş sayısı: 1.",
+      "expected_rows": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "question": "Satışta olmayan kaç ürün var?",
+      "sql": "SELECT COUNT(DISTINCT p.product_id) AS urun FROM \nproducts p\nLEFT JOIN categories cat ON p.category_id = cat.category_id\n WHERE p.is_active = 0",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "answer": "Pasif ürün sayısı: 1.",
+      "expected_rows": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "question": "Hiç sipariş vermemiş kaç müşterimiz var?",
+      "sql": "SELECT COUNT(DISTINCT c.customer_id) AS musteri FROM customers c WHERE c.is_deleted = 0 AND NOT EXISTS (SELECT 1 FROM orders x WHERE x.customer_id = c.customer_id)",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "answer": "Hiç sipariş vermemiş müşteri sayısı: 1.",
+      "expected_rows": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "question": "Atölye kategorisinin alt kategoriler dahil 2027 cirosu nedir?",
+      "sql": "SELECT ROUND(COALESCE(SUM(oi.quantity * oi.unit_price - oi.discount_amount), 0), 2) AS ciro FROM \norder_items oi\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2026-12-31 21:00:00' AND datetime(o.order_ts) < '2027-12-31 21:00:00' AND o.status != 'cancelled' AND \n                p.category_id IN (\n                    WITH RECURSIVE subtree(category_id) AS (\n                        SELECT category_id\n                        FROM categories\n                        WHERE name = 'Atölye' COLLATE NOCASE\n\n                        UNION\n\n                        SELECT cat2.category_id\n                        FROM categories cat2\n                        JOIN subtree st\n                          ON cat2.parent_id = st.category_id\n                    )\n                    SELECT category_id FROM subtree\n                )\n            ",
+      "rows": [
+        [
+          420.0
+        ]
+      ],
+      "answer": "Atölye (alt kategoriler dahil), 2027 için brüt ciro: 420,00 TL.",
+      "expected_rows": [
+        [
+          420
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "question": "2027 yılında iptal edilmemiş siparişlerin toplam kargo ücreti nedir?",
+      "sql": "SELECT ROUND(COALESCE(SUM(o.shipping_fee), 0), 2) AS kargo_tutari FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id WHERE datetime(o.order_ts) >= '2026-12-31 21:00:00' AND datetime(o.order_ts) < '2027-12-31 21:00:00' AND o.status != 'cancelled'",
+      "rows": [
+        [
+          50.0
+        ]
+      ],
+      "answer": "2027 için toplam kargo ücreti: 50,00 TL.",
+      "expected_rows": [
+        [
+          50
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "question": "2027 yılında toplam kaç adet ürün iade edildi?",
+      "sql": "SELECT COALESCE(SUM(r.quantity), 0) AS iade_adedi FROM returns r JOIN \norder_items oi ON r.order_item_id = oi.order_item_id\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE date(r.return_date) >= '2027-01-01' AND date(r.return_date) < '2028-01-01'",
+      "rows": [
+        [
+          4
+        ]
+      ],
+      "answer": "2027 için iade edilen ürün adedi: 4.",
+      "expected_rows": [
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "question": "Nisan ayında kaç sipariş iptal edildi?",
+      "sql": null,
+      "rows": null,
+      "answer": "Hangi yılı kastediyorsunuz?",
+      "expected_rows": null,
+      "passed": true
+    }
+  ]
+}

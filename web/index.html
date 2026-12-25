@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuzey · Analitik</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="mark" aria-hidden="true">K</span><div><b>Kuzey</b><small>Analitik</small></div></div>
+  <button id="reset" class="new"><span aria-hidden="true">+</span> Yeni sohbet</button>
+  <div class="section-title">VERİ KAYNAĞI</div>
+  <div class="source"><span class="db-icon" aria-hidden="true">▤</span><div><b id="database">SQLite</b><small>Salt okunur bağlantı</small></div></div>
+  <div class="section-title">SORGU BAĞLAMI</div>
+  <div id="context" class="context"><p>Henüz doğrulanmış bir sorgu yok.</p></div>
+  <div class="sidebar-footer"><span class="dot"></span><div><b id="model">Yerel model</b><small>Ollama · Yerel işlem</small></div></div>
+</aside>
+<main>
+<header><div><span class="crumb">Kuzey Market</span><span class="slash">/</span><b>Veri asistanı</b></div><span class="secure"><span class="dot"></span> Salt okunur</span></header>
+<div id="scroll" class="scroll">
+<div class="content">
+<section id="welcome" class="welcome">
+<div class="welcome-label">SATIŞ · OPERASYON · PAZARLAMA</div>
+<h1>Verilerinize<br>bir soru sorun.</h1>
+<p>Ürün, sipariş ve satış verilerini Türkçe sorgulayın. Sonuçları inceleyin, ardından kapsamı değiştiren takip soruları sorun.</p>
+<div class="examples">
+<button data-question="Aylara göre ciro nasıl dağıldı?"><span class="example-icon">↗</span><b>Aylık ciro</b><small>Aylık satış dağılımı</small><span class="arrow">↗</span></button>
+<button data-question="Satışta olmayan kaç ürün var?"><span class="example-icon">▤</span><b>Ürün kataloğu</b><small>Pasif ürünlerin sayısı</small><span class="arrow">↗</span></button>
+<button data-question="En çok satılan 5 ürün hangileri?"><span class="example-icon">≡</span><b>Ürün performansı</b><small>Satış adedine göre ilk 5 ürün</small><span class="arrow">↗</span></button>
+<button data-question="Hiç sipariş vermemiş kaç müşterimiz var?"><span class="example-icon">◉</span><b>Müşteri analizi</b><small>Sipariş vermemiş müşteriler</small><span class="arrow">↗</span></button>
+</div>
+</section>
+<div id="messages" aria-live="polite"></div>
+</div>
+</div>
+<div class="composer-area"><form id="form" class="composer"><textarea id="question" placeholder="Örneğin: Nisan ayında kaç sipariş iptal edildi?" rows="1" maxlength="4000" required aria-label="Soru"></textarea><button id="send" type="submit" aria-label="Soruyu gönder" disabled>↑</button></form><div class="footnote">Sorgular veritabanını değiştirmez. Sonuçların SQL kodunu inceleyebilirsiniz.</div></div>
+</main>
+</div>
+</body>
+</html>

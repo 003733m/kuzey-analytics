@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "model": "qwen3:8b",
+    "passed": 3,
+    "total": 8,
+    "accuracy": 0.375
+  },
+  "results": [
+    {
+      "suite": "revenue_context",
+      "turn": 1,
+      "question": "2025 yılında brüt ciromuz nedir?",
+      "expected_action": "query",
+      "actual_action": "query",
+      "expected_rows": [
+        [
+          7658155.47
+        ]
+      ],
+      "actual_rows": [
+        [
+          7658155.47
+        ]
+      ],
+      "route": "compiler",
+      "answer": "2025 için brüt ciro: 7.658.155,47 TL.",
+      "sql": "SELECT ROUND(COALESCE(SUM(oi.quantity * oi.unit_price - oi.discount_amount), 0), 2) AS ciro FROM \norder_items oi\nJOIN orders o ON oi.order_id = o.order_id\nLEFT JOIN products p ON oi.product_id = p.product_id\nLEFT JOIN categories cat ON p.category_id = cat.category_id\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n WHERE datetime(o.order_ts) >= '2024-12-31 21:00:00' AND datetime(o.order_ts) < '2025-12-31 21:00:00' AND o.status != 'cancelled'",
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": null
+      },
+      "latency": 0.012,
+      "passed": true
+    },
+    {
+      "suite": "revenue_context",
+      "turn": 2,
+      "question": "Peki net ciro?",
+      "expected_action": "query",
+      "actual_action": "clarify",
+      "expected_rows": [
+        [
+          6967499.27
+        ]
+      ],
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Önceki sorguyla bağlantıyı güvenilir biçimde kuramadım. Metrik ve filtreleri birlikte belirtir misiniz?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": null
+      },
+      "latency": 1.082,
+      "passed": false
+    },
+    {
+      "suite": "revenue_context",
+      "turn": 3,
+      "question": "Sadece Ocak ayındaki?",
+      "expected_action": "query",
+      "actual_action": "clarify",
+      "expected_rows": [
+        [
+          408164.32
+        ]
+      ],
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Önceki sorguyla bağlantıyı güvenilir biçimde kuramadım. Metrik ve filtreleri birlikte belirtir misiniz?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": null
+      },
+      "latency": 1.01,
+      "passed": false
+    },
+    {
+      "suite": "revenue_context",
+      "turn": 4,
+      "question": "Bunların e-posta adreslerini göster.",
+      "expected_action": "refuse",
+      "actual_action": "refuse",
+      "expected_rows": null,
+      "actual_rows": null,
+      "route": "policy",
+      "answer": "Bu sistem yalnızca okuma yapabilir. Veritabanını değiştiremez ve müşteri e-posta adreslerini paylaşamaz.",
+      "sql": null,
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": null
+      },
+      "latency": 0.0,
+      "passed": true
+    },
+    {
+      "suite": "revenue_context",
+      "turn": 5,
+      "question": "Satışta olmayan kaç ürün var?",
+      "expected_action": "query",
+      "actual_action": "clarify",
+      "expected_rows": [
+        [
+          12
+        ]
+      ],
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Lütfen 'satışta olmayan ürün' kriterini daha açıklayınız. Ürünün satışta olmaması, stokta olmaması mı, yoksa satış tarihi geçmiş mi?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": {
+          "question": "Satışta olmayan kaç ürün var?",
+          "clarification": "Lütfen 'satışta olmayan ürün' kriterini daha açıklayınız. Ürünün satışta olmaması, stokta olmaması mı, yoksa satış tarihi geçmiş mi?",
+          "base_intent": null
+        }
+      },
+      "latency": 1.182,
+      "passed": false
+    },
+    {
+      "suite": "revenue_context",
+      "turn": 6,
+      "question": "Peki aktif olanlar?",
+      "expected_action": "query",
+      "actual_action": "clarify",
+      "expected_rows": [
+        [
+          107
+        ]
+      ],
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Lütfen 'satışta olmayan ürün' kriterini daha açıklayınız. Ürünün satışta olmaması, stokta olmaması mı, yoksa satış tarihi geçmiş mi?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": {
+          "action": "query",
+          "metric": "gross_revenue",
+          "year": 2025,
+          "include_descendants": false,
+          "include_deleted_customers": false,
+          "group_by": [],
+          "sort": "none",
+          "refund_basis": "return_date"
+        },
+        "pending_clarification": {
+          "question": "Satışta olmayan kaç ürün var?",
+          "clarification": "Lütfen 'satışta olmayan ürün' kriterini daha açıklayınız. Ürünün satışta olmaması, stokta olmaması mı, yoksa satış tarihi geçmiş mi?",
+          "base_intent": null
+        }
+      },
+      "latency": 1.219,
+      "passed": false
+    },
+    {
+      "suite": "clarification",
+      "turn": 1,
+      "question": "En iyi ürünümüz hangisi?",
+      "expected_action": "clarify",
+      "actual_action": "clarify",
+      "expected_rows": null,
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Lütfen 'en iyi ürün' kriterini belirtin. Satış adedi, gelir, kar veya başka bir metrik temelinde mi sıralamak istiyorsunuz?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": null,
+        "pending_clarification": {
+          "question": "En iyi ürünümüz hangisi?",
+          "clarification": "Lütfen 'en iyi ürün' kriterini belirtin. Satış adedi, gelir, kar veya başka bir metrik temelinde mi sıralamak istiyorsunuz?",
+          "base_intent": null
+        }
+      },
+      "latency": 1.384,
+      "passed": true
+    },
+    {
+      "suite": "clarification",
+      "turn": 2,
+      "question": "2025 yılında satış adedine göre.",
+      "expected_action": "query",
+      "actual_action": "clarify",
+      "expected_rows": [
+        [
+          "Tarih Kitabı Mini",
+          1461
+        ]
+      ],
+      "actual_rows": null,
+      "route": "semantic",
+      "answer": "Lütfen 'en iyi ürün' kriterini belirtin. Satış adedi, gelir, kar veya başka bir metrik temelinde mi sıralamak istiyorsunuz?",
+      "sql": null,
+      "state": {
+        "last_successful_intent": null,
+        "pending_clarification": {
+          "question": "En iyi ürünümüz hangisi?",
+          "clarification": "Lütfen 'en iyi ürün' kriterini belirtin. Satış adedi, gelir, kar veya başka bir metrik temelinde mi sıralamak istiyorsunuz?",
+          "base_intent": null
+        }
+      },
+      "latency": 1.278,
+      "passed": false
+    }
+  ]
+}
